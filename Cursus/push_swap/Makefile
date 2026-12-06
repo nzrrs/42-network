@@ -4,7 +4,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 #TODO : TO REMOVE LATER
-SRCS := $(wildcard src/*.c)
+SRCS = $(wildcard src/*.c src/*/*.c)
 #TODO: TO REMOVE LATER
 OBJS = $(SRCS:.c=.o)
 
@@ -26,6 +26,10 @@ $(NAME) : $(LIBFT) $(OBJS)
 %.o : %.c $(HEADERS)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
+#TODO: for debuggin using fsanitize or gdb
+debug:
+	$(MAKE) fclean
+	$(MAKE) $(NAME) CFLAGS="$(CFLAGS) -g3 -fsanitize=address,undefined -fno-omit-frame-pointer"
 clean : 
 	rm -f $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean 

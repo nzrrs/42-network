@@ -27,3 +27,4 @@ Cursus/push_swap/checker_linux
 
 # Cursus: local test mains
 Cursus/**/main.c
+Cursus/push_swap/TO_REMOVE

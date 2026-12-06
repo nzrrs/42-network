@@ -1,0 +1,8 @@
+push_swap
+compile_flags.txt
+*.o
+*.a
+*.sh
+*.out
+checker_linux
+TO_REMOVE/notes.txt
