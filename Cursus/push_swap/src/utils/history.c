@@ -1,21 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   history_utils.c                                    :+:      :+:    :+:   */
+/*   history.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:06:50 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/03 12:42:26 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/08 11:40:04 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	history_init(t_hist *history)
-{
-	*history = (t_hist){0};
-}
 
 void	history_clear(t_hist *history)
 {
@@ -31,7 +26,7 @@ void	history_clear(t_hist *history)
 		free(curr);
 		curr = next;
 	}
-	*history = (t_hist){0};
+	history_init(history);
 }
 
 t_history_node	*create_history_node(t_operation op)

@@ -1,40 +1,41 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder.c                                         :+:      :+:    :+:   */
+/*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 08:48:55 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/05 12:31:50 by raaribou         ###   ########.fr       */
+/*   Created: 2026/12/08 11:39:18 by nsadiki           #+#    #+#             */
+/*   Updated: 2026/12/08 11:42:13 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-double	ft_disorder(t_stack *stack_a)
+void	history_init(t_hist *history)
 {
-	int		mistakes;
-	int		total_pairs;
-	t_node	*i;
-	t_node	*j;
+	int	i;
 
-	mistakes = 0;
-	total_pairs = 0;
-	i = stack_a->head;
-	while (i)
+	i = 0;
+	history->head = NULL;
+	history->tail = NULL;
+	history->count = 0;
+	while (i < 11)
 	{
-		j = i->next;
-		while (j)
-		{
-			total_pairs++;
-			if (i->value > j->value)
-				mistakes++;
-			j = j->next;
-		}
-		i = i->next;
+		history->per_op[i] = 0;
+		i++;
 	}
-	if (total_pairs == 0)
-		return (0);
-	return ((double)mistakes / total_pairs);
+}
+
+void	init_strategy(t_strategy *s)
+{
+	s->strategy = "adaptive";
+	s->is_bench = false;
+}
+
+void	init_stack(t_stack *stack)
+{
+	stack->head = NULL;
+	stack->tail = NULL;
+	stack->size = 0;
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   bench_utils.c                                      :+:      :+:    :+:   */
+/*   benchmark_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 10:29:03 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/05 11:17:13 by nsadiki          ###   ########.fr       */
+/*   Created: 2026/12/08 11:56:10 by nsadiki           #+#    #+#             */
+/*   Updated: 2026/12/08 11:56:11 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ void	print_strategy(t_strategy s)
 		return ;
 	strategy_cap[0] = ft_toupper(strategy_cap[0]);
 	ft_putstr_fd(strategy_cap, fd);
+	free(strategy_cap);
 	ft_putstr_fd(" / ", fd);
 	if (ft_strncmp(s.complexity, "O(n²)", 6) == 0)
 		ft_putstr_fd("O(n²)\n", fd);
@@ -77,7 +78,7 @@ void	print_moves_total(t_hist *history)
 {
 	int			fd;
 	const char	*g_operations[11] = {"sa: ", " sb: ", " ss: ", " pa: ", " pb: ",
-			"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
+		"ra: ", " rb: ", " rr: ", " rra: ", " rrb: ", " rrr: "};
 	int			i;
 	char		*str;
 
@@ -94,5 +95,4 @@ void	print_moves_total(t_hist *history)
 		free(str);
 		i++;
 	}
-	ft_putchar('\n');
 }

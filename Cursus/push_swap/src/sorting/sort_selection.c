@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   selection_sort.c                                   :+:      :+:    :+:   */
+/*   sort_selection.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nsadiki <nsadiki@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 13:22:23 by nsadiki           #+#    #+#             */
-/*   Updated: 2026/12/02 20:09:53 by nsadiki          ###   ########.fr       */
+/*   Updated: 2026/12/08 11:56:38 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b, t_hist *history)
 
 	if (!stack_a || !stack_b || is_sorted(stack_a))
 		return ;
+	if (stack_a->size == 2 && stack_a->head->value > stack_a->head->next->value)
+		swap(stack_a, stack_b, SA, history);
 	while (stack_a->size > 3)
 	{
 		min_pos = find_min(stack_a, &min_value);

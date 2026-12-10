@@ -1,30 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*   parse_flags.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raaribou <raaribou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 20:54:19 by raaribou          #+#    #+#             */
-/*   Updated: 2026/11/30 16:05:01 by nsadiki          ###   ########.fr       */
+/*   Created: 2026/12/03 18:20:33 by raaribou          #+#    #+#             */
+/*   Updated: 2026/12/08 11:40:50 by nsadiki          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	init_stack(t_stack *stack)
+int	parse_flags(char *arg, t_strategy *s)
 {
-	*stack = (t_stack){0};
-}
+	static char	*names[] = {"simple", "medium", "complex", "adaptive", 0};
+	int			i;
 
-void	print_stack(t_stack stack)
-{
-	t_node	*cur;
-
-	cur = stack.head;
-	while (cur)
+	if (arg[0] != '-' || arg[1] != '-')
+		return (-1);
+	if (!ft_strncmp(arg + 2, "bench", 6))
 	{
-		ft_printf("%d\n", cur->value);
-		cur = cur->next;
+		s->is_bench = true;
+		return (1);
 	}
+	i = 0;
+	while (names[i])
+	{
+		if (!ft_strncmp(arg + 2, names[i], ft_strlen(names[i]) + 1))
+		{
+			s->strategy = names[i];
+			return (1);
+		}
+		i++;
+	}
+	return (-1);
 }
