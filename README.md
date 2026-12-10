@@ -22,8 +22,3 @@ Source code for my work at [1337 Khouribga](https://1337.ma), part of the 42 Net
 ## Academic Integrity
 
 This repository is public for reference only. If you are a 1337 / 42 student, use it to understand concepts, not to copy. Write your own solutions.
-
-## Author
-
-**Nizar Sadiki** (`nsadiki`)
-[GitHub](https://github.com/nzrrs)
