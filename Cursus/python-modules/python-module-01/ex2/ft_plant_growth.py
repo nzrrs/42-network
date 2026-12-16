@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 class Plant:
     def __init__(self, name: str, height: float, age: int):
         self.name = name
@@ -5,7 +6,7 @@ class Plant:
         self.days_age = age
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.days_age} days old")
+        print(f"{self.name}: {self.height:.1f}cm, {self.days_age} days old")
 
     def age(self) -> None:
         self.days_age += 1
@@ -26,6 +27,7 @@ def main():
             plant1.show()
         else:
             plant1.show()
+
     print(f"Growth this week: {round(0.8 * 7, 1)}cm ")
 
 
