@@ -1,5 +1,6 @@
 def ft_harvest_total():
     total = 0
-    for i in range(1, 4, 1):
-        total += int(input(f"Day {i} harvest: "))
+    total += int(input("Day 1 harvest: "))
+    total += int(input("Day 2 harvest: "))
+    total += int(input("Day 3 harvest: "))
     print(f"Total harvest: {total}")
