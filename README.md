@@ -14,6 +14,9 @@ Source code for my work at [1337 Khouribga](https://1337.ma), part of the 42 Net
 └── Pool/     Piscine: exercises, rushes, shell, final project
 ```
 
+>[!TIP]
+>Looking for additional exam preparation resources? Check out my [Grademe Repository](https://github.com/nzrrs/grademe-repository).
+
 ## Standards
 
 - Written in C and Python, following the 42 Norm.
