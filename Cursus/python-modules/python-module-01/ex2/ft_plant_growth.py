@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self.height = round(height, 1)
         self.days_age = age
@@ -15,7 +15,7 @@ class Plant:
         self.height = round(self.height + 0.8, 1)
 
 
-def main():
+def main() -> None:
 
     print("=== Garden Plant Growth ===")
     plant1: Plant = Plant("Rose", 25.0, 30)

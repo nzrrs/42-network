@@ -8,6 +8,12 @@ class Plant:
     def show(self) -> None:
         print(f"{self.name}: {self._height:.1f}cm, {self._days_age} days old")
 
+    def get_height(self) -> float:
+        return self._height
+
+    def get_age(self) -> int:
+        return self._days_age
+
     def set_height(self, height: float) -> int:
         if height < 0:
             print(f"{self.name}: Error, height can't be negative")
@@ -29,7 +35,7 @@ class Plant:
             return 1
 
 
-def main():
+def main() -> None:
     plant: Plant = Plant("Rose", 15, 10)
     print("=== Garden Security System ===")
     print("Plant created: ", end="")

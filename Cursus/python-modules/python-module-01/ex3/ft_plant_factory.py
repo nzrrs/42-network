@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
         self.height = height
         self.days_age = age
@@ -9,7 +9,7 @@ class Plant:
         print(f"{self.name}: {self.height:.1f}cm, {self.days_age} days old")
 
 
-def main():
+def main() -> None:
     plants = [
         Plant("Rose", 25, 30),
         Plant("Oak", 200, 365),

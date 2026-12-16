@@ -2,7 +2,7 @@
 
 
 class Plant:
-    def __init__(self, name: str, height: int, age: int):
+    def __init__(self, name: str, height: int, age: int) -> None:
         self.name = name
         self.height = height
         self.age = age
@@ -11,7 +11,7 @@ class Plant:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
 
-def main():
+def main() -> None:
     p1: Plant = Plant("Rose", 25, 30)
     p2: Plant = Plant("Sunflower", 80, 45)
     p3: Plant = Plant("Cactus", 15, 120)
