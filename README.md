@@ -15,7 +15,7 @@ Source code for my work at [1337 Khouribga](https://1337.ma), part of the 42 Net
 ```
 
 >[!TIP]
->Looking for additional exam preparation resources? Check out my [Grademe Repository](https://github.com/nzrrs/grademe-repository)  for useful study materials to help you ace your exams!
+>Looking for additional exam preparation resources? Check out my [Grademe Repository](https://github.com/nzrrs/grademe-repository).
 
 ## Standards
 
