@@ -23,6 +23,14 @@ class Plant:
             more = True
         print(f"Is {year} days more than a year? -> {more}")
 
+    @classmethod
+    def anonymous_plant(cls):
+        return cls(
+            name="Unknown plant",
+            height=0,
+            age=0,
+        )
+
 
 class Flower(Plant):
     def __init__(
@@ -43,6 +51,28 @@ class Flower(Plant):
             print(f" {self.name.capitalize()} is blooming beautifully!")
         else:
             print(f" {self.name.capitalize()} has not bloomed yet")
+
+
+class Seed(Flower):
+    def __init__(
+        self,
+        name: str,
+        height: float,
+        age: int,
+        color: str,
+        seeds: int,
+        bloom: bool = False,
+    ) -> None:
+        super().__init__(name, height, age, color, bloom)
+        self.seeds = seeds
+
+    def bloom(self) -> None:
+        super().bloom()
+        self.seeds += 1
+
+    def show(self):
+        super().show()
+        print(f" Seeds: {self.seeds}")
 
 
 class Tree(Plant):
