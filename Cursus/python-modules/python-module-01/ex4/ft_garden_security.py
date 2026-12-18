@@ -21,7 +21,7 @@ class Plant:
             return 0
         else:
             self._height = height
-            print(f"Height updated: {height:g}cm")
+            print(f"Height updated: {height:.1f}cm")
             return 1
 
     def set_age(self, age: int) -> int:

@@ -80,7 +80,7 @@ class Vegetable(Plant):
         self._height += 20 * 2.1
 
 
-if __name__ == "__main__":
+def main():
     print("=== Garden Plant Types ===")
 
     print("=== Flower")
@@ -99,3 +99,7 @@ if __name__ == "__main__":
     tomato.show()
     tomato.grow_and_age()
     tomato.show()
+
+
+if __name__ == "__main__":
+    main()
