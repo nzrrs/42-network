@@ -6,9 +6,8 @@ class Plant:
         self._days_age = age
 
     def show(self) -> None:
-        print(
-            f"{self.name.capitalize()}: {self._height:.1f}cm, {self._days_age} days old"
-        )
+        print(f"{self.name.capitalize()}: {self._height:.1f}cm, ", end="")
+        print(f"{self._days_age} days old")
 
     def get_height(self) -> float:
         return self._height
@@ -19,7 +18,12 @@ class Plant:
 
 class Flower(Plant):
     def __init__(
-        self, name: str, height: float, age: int, color: str, bloom: bool = False
+        self,
+        name: str,
+        height: float,
+        age: int,
+        color: str,
+        bloom: bool = False,
     ) -> None:
         super().__init__(name, height, age)
         self.blooming = bloom
@@ -49,10 +53,13 @@ class Tree(Plant):
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter:.1f}cm")
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         print(f"[asking the {self.name} to produce shade]")
         print(
-            f"Tree {self.name.capitalize()} now produces a shade of {self._height:.1f}cm long and {self.trunk_diameter:.1f}cm wide."
+            f"Tree {self.name.capitalize()} now produces a shade of ", end=""
+        )
+        print(
+            f"{self._height:.1f}cm long and {self.trunk_diameter:.1f}cm wide."
         )
 
 
@@ -74,13 +81,13 @@ class Vegetable(Plant):
         print(f" Harvest season: {self.harvest_season}")
         print(f" Nutritional value: {self.nutritional_value}")
 
-    def grow_and_age(self):
+    def grow_and_age(self) -> None:
         print(f"make {self.name} grow and age for 20 days")
         self._days_age += 20
         self._height += 20 * 2.1
 
 
-def main():
+def main() -> None:
     print("=== Garden Plant Types ===")
 
     print("=== Flower")
