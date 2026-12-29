@@ -2,11 +2,15 @@
 
 
 def ft_garden_intro() -> None:
+    Plant: str = "Rose"
+    Height: int = 25
+    Age: int = 30
     print("=== Welcome to My Garden")
-    print("Plant: Rose")
-    print("Height: 25cm")
-    print("Age: 30 days")
-    print("\n=== End of Program ===")
+    print(f"Plant: {Plant}")
+    print(f"Height: {Height}cm")
+    print(f"Age: {Age} days")
+    print()
+    print("=== End of Program ===")
 
 
 if __name__ == "__main__":
