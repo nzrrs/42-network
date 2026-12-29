@@ -176,9 +176,9 @@ def main() -> None:
     print()
 
     print("=== Anonymous")
-    Anonymous: Plant = Plant.anonymous_plant()
-    Anonymous.show()
-    print_stats(Anonymous)
+    anonymous: Plant = Plant.anonymous_plant()
+    anonymous.show()
+    print_stats(anonymous)
 
 
 if __name__ == "__main__":
