@@ -2,8 +2,18 @@
 class Plant:
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self._height = height
-        self._days_age = age
+
+        if height < 0:
+            print(f"{name}: Error, height can't be negative. Setting it to 0.")
+            self._height = 0.0
+        else:
+            self._height = height
+
+        if age < 0:
+            print(f"{name}: Error, age can't be negative. Setting it to 0.")
+            self._days_age = 0
+        else:
+            self._days_age = age
 
     def show(self) -> None:
         print(f"{self.name.capitalize()}: {self._height:.1f}cm, ", end="")
@@ -55,12 +65,9 @@ class Tree(Plant):
 
     def produce_shade(self) -> None:
         print(f"[asking the {self.name} to produce shade]")
-        print(
-            f"Tree {self.name.capitalize()} now produces a shade of ", end=""
-        )
-        print(
-            f"{self._height:.1f}cm long and {self.trunk_diameter:.1f}cm wide."
-        )
+        print(f"Tree {self.name.capitalize()} now produces a shade of", end="")
+        print(f" {self._height:.1f}cm long and", end="")
+        print(f" {self.trunk_diameter:.1f}cm wide.")
 
 
 class Vegetable(Plant):
@@ -82,9 +89,10 @@ class Vegetable(Plant):
         print(f" Nutritional value: {self.nutritional_value}")
 
     def grow_and_age(self) -> None:
-        print(f"make {self.name} grow and age for 20 days")
+        print(f"[make {self.name} grow and age for 20 days]")
         self._days_age += 20
         self._height += 20 * 2.1
+        self.nutritional_value += 20
 
 
 def main() -> None:
@@ -96,10 +104,14 @@ def main() -> None:
     rose.bloom()
     rose.show()
 
+    print()
+
     print("=== Tree")
     oak = Tree("oak", 200.0, 365, 5.0)
     oak.show()
     oak.produce_shade()
+
+    print()
 
     print("=== Vegetable")
     tomato = Vegetable("tomato", 5.0, 10, "April", 0)

@@ -17,8 +17,18 @@ class Plant:
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self._height = height
-        self._days_age = age
+
+        if height < 0:
+            print(f"{name}: Error, height can't be negative. Setting it to 0.")
+            self._height = 0.0
+        else:
+            self._height = height
+
+        if age < 0:
+            print(f"{name}: Error, age can't be negative. Setting it to 0.")
+            self._days_age = 0
+        else:
+            self._days_age = age
         self._stats = self.Stats()
 
     def show(self) -> None:
@@ -28,7 +38,7 @@ class Plant:
 
     def grow(self) -> None:
         self._stats._grow_count += 1
-        self._height = round(self._height + 0.8, 1)
+        self._height = round(self._height + 8, 1)
 
     def age(self) -> None:
         self._stats._age_count += 1
@@ -70,7 +80,8 @@ class Flower(Plant):
         self.color = color
 
     def bloom(self) -> None:
-        print(f"[asking the {self.name} to bloom]")
+        print(f"[asking the {self.name} to grow and bloom]")
+        self.grow()
         self.blooming = True
 
     def show(self) -> None:
@@ -96,12 +107,23 @@ class Seed(Flower):
         self.seeds = seeds
 
     def bloom(self) -> None:
-        super().bloom()
-        self.seeds += 1
+        print(f"[make {self.name} grow, age and bloom]")
+        self.grow()
+        self.age()
+        self.blooming = True
+        self.seeds += 42
 
     def show(self) -> None:
         super().show()
         print(f" Seeds: {self.seeds}")
+
+    def grow(self) -> None:
+        self._stats._grow_count += 1
+        self._height = round(self._height + 30, 1)
+
+    def age(self) -> None:
+        self._stats._age_count += 1
+        self._days_age += 20
 
 
 class Tree(Plant):
@@ -129,9 +151,8 @@ class Tree(Plant):
         self._stats._shade_count += 1
         print(f"[asking the {self.name} to produce shade]")
         print(f"Tree {self.name.capitalize()} now produces a shade of", end="")
-        print(
-            f" {self._height:.1f}cm long and {self.trunk_diameter:.1f}cm wide."
-        )
+        print(f" {self._height:.1f}cm long and", end="")
+        print(f" {self.trunk_diameter:.1f}cm wide.")
 
 
 def print_stats(plant: Plant) -> None:
@@ -141,7 +162,7 @@ def print_stats(plant: Plant) -> None:
 
 def main() -> None:
     print("=== Garden statistics ===")
-    print(" Check year-old")
+    print("=== Check year-old")
     Plant.is_year_old(30)
     Plant.is_year_old(400)
 
@@ -167,7 +188,7 @@ def main() -> None:
     print()
 
     print("=== Seed")
-    seed: Seed = Seed("Sunflower", 80, 45, "yellow", 0)
+    seed: Seed = Seed("sunflower", 80, 45, "yellow", 0)
     seed.show()
     seed.bloom()
     seed.show()
