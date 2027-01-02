@@ -14,30 +14,26 @@ def water_plant(plant_name: str) -> None:
 
 
 def test_watering_system() -> None:
-    valid_plants: list[str] = ["Tomato", "Lettuce", "Carrots"]
-    invalid_plants: list[str] = ["Tomato", "lettuce", "carrots"]
+    def water_test(plants: list[str]) -> None:
+        try:
+            print("Opening watering system")
 
-    try:
-        print("Testing valid plants...")
-        print("Opening watering system")
+            for plant in plants:
+                water_plant(plant)
 
-        for plant in valid_plants:
-            water_plant(plant)
+        except PlantError as error:
+            print(f"Caught {error.__class__.__name__}: {error}")
+            print(".. ending tests and returning to main")
 
-        print("Closing watering system")
-        print()
-        print("Testing invalid plants...")
-        print("Opening watering system")
+        finally:
+            print("Closing watering system")
 
-        for plant in invalid_plants:
-            water_plant(plant)
+    print("Testing valid plants...")
+    water_test(["Tomato", "Lettuce", "Carrots"])
 
-    except PlantError as error:
-        print(f"Caught {error.__class__.__name__}: {error}")
-        print(".. ending tests and returning to main")
-
-    finally:
-        print("Closing watering system")
+    print()
+    print("Testing invalid plants...")
+    water_test(["Tomato", "lettuce", "carrots"])
 
 
 def main() -> None:
